@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Biz Pro</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        /* CSS: Styling the App */
+        :root {
+            --primary: #00d4ff;
+            --dark: #121212;
+            --card: #1e1e1e;
+            --text: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 800px; margin: auto; }
+
+        header { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 20px; }
+
+        .service-card {
+            background: var(--card);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .calc-section {
+            background: #252525;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: var(--dark);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #total-display {
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Victor's Solutions</h1>
+        <p>Expert in Computer Services</p>
+    </header>
+
+    <section>
+        <h3>Our Services</h3>
+        <div class="service-card">
+            <span>PC Custom Build</span>
+            <span>$150</span>
+        </div>
+        <div class="service-card">
+            <span>OS Reinstall</span>
+            <span>$80</span>
+        </div>
+        <div class="service-card">
+            <span>Data Recovery</span>
+            <span>$120</span>
+        </div>
+    </section>
+
+    <section class="calc-section">
+        <h3>Get a Quick Quote</h3>
+        <label for="service-select">Select Service:</label>
+        <select id="service-select">
+            <option value="0">-- Select --</option>
+            <option value="150">Custom PC Assembly ($150)</option>
+            <option value="80">Software Cleanup ($80)</option>
+            <option value="120">Hardware Repair ($120)</option>
+        </select>
+
+        <button onclick="calculateTotal()">Calculate Estimate</button>
+        <div id="total-display">Total: $0</div>
+    </section>
+</div>
+
+<script>
+    /* JavaScript: Logic for the Quote Tool */
+    function calculateTotal() {
+        const select = document.getElementById('service-select');
+        const display = document.getElementById('total-display');
+        const price = select.value;
+
+        if(price === "0") {
+            display.innerText = "Please select a service";
+        } else {
+            display.innerText = "Estimated Total: $" + price;
+        }
+    }
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+</script>
+
+</body>
+</html>
